@@ -34,7 +34,7 @@ def get_courses(keyword: Optional[str] = None, min_fee: Optional[float] = None, 
     if keyword:
         filtered_courses = [
             course for course in filtered_courses 
-            if keyword.lower() in course['code'].lower() or keyword.lower() in course['name'].lower()
+            if keyword.lower().strip() in course['code'].lower() or keyword.lower() in course['name'].lower()
         ]
     if min_fee is not None:
         filtered_courses = [course for course in filtered_courses if course['fee'] >= min_fee]
